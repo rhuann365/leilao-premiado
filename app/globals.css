@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/*
+ * GAME PREMIADO — Identidade visual
+ * Todas as cores, fontes e animações da marca ficam aqui.
+ * Para trocar uma cor, altere apenas o valor da variável.
+ */
+@theme {
+  /* Fundos */
+  --color-ink-950: #04060d; /* fundo principal: preto azulado */
+  --color-ink-900: #070b17; /* fundo de seções alternadas */
+  --color-navy-850: #0b1326; /* fundo secundário: azul-marinho escuro */
+  --color-navy-800: #0f1a33; /* cards */
+  --color-navy-700: #16244a; /* cards em destaque / hover */
+
+  /* Destaques */
+  --color-electric-400: #5b9bff;
+  --color-electric-500: #2f7bff; /* azul elétrico */
+  --color-electric-600: #1f63e6;
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #22d3ee; /* ciano */
+
+  /* Textos */
+  --color-text-primary: #f4f7ff; /* branco */
+  --color-text-secondary: #aab6cf; /* cinza claro */
+  --color-text-muted: #7d8aa6;
+
+  /* Linhas e estados */
+  --color-line: rgb(120 160 255 / 0.12);
+  --color-line-strong: rgb(120 160 255 / 0.24);
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+
+  /* Tipografia (fontes carregadas em app/layout.tsx) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
+
+  /* Profundidade e brilho */
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --shadow-glow: 0 0 0 1px rgb(47 123 255 / 0.35), 0 8px 28px -6px rgb(47 123 255 / 0.55);
+  --shadow-glow-cyan: 0 0 24px -4px rgb(34 211 238 / 0.45);
+
+  /* Animações */
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    /* Iluminação discreta no topo da página */
+    background-image:
+      radial-gradient(60rem 28rem at 50% -8rem, rgb(47 123 255 / 0.16), transparent 70%),
+      radial-gradient(30rem 20rem at 100% 10rem, rgb(34 211 238 / 0.06), transparent 70%);
+    background-repeat: no-repeat;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: rgb(47 123 255 / 0.45);
+    color: #fff;
+  }
+
+  /* Foco visível e consistente para quem navega pelo teclado */
+  :focus-visible {
+    outline: 2px solid var(--color-cyan-400);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+}
+
+/* Números grandes sempre com largura fixa, para não "pular" ao animar */
+@utility numeric {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/*
+ * Entrada suave dos cards.
+ * Padrão: anima ao carregar a página.
+ * Navegadores com suporte a animação por rolagem: anima quando o card aparece.
+ */
+@layer components {
+  .reveal {
+    animation: var(--animate-fade-up);
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* Respeita a preferência do sistema por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
